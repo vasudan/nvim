@@ -15,3 +15,11 @@ To replace all occurences in a file:
 2. Add results to quickfix list: `<C-q>`
 3. Run command: `:cfdo %s/original/replace/gc`
    - Omit `c` to run without confirming each replacement
+
+
+To run bash commands and copy the output
+
+1. Add your commands to a new buffer: `ls /home`
+2. Run `:%!bash`
+
+The commands in the buffer will be replaced by their output

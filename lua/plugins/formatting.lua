@@ -1,11 +1,17 @@
 
-vim.api.nvim_create_user_command(
-  "Format",
-  function() vim.lsp.buf.format() end,
-  { desc = "Format buffer" }
-)
+-- Prefer null-ls when it supports this buffer's filetype.
+-- Otherwise fall back to the filetype's own LSP formatter
+local function format_buffer()
+  local ft = vim.bo.filetype
+  local null_ls_supports = #require("null-ls.sources").get_available(ft, "NULL_LS_FORMATTING") > 0
+  vim.lsp.buf.format({
+    filter = function(client) return (client.name == "null-ls") == null_ls_supports end,
+  })
+end
 
-vim.keymap.set("n", "<leader>lf", function() vim.lsp.buf.format() end, { desc = "Format buffer" })
+vim.api.nvim_create_user_command("Format", format_buffer, { desc = "Format buffer" })
+
+vim.keymap.set("n", "<leader>lf", format_buffer, { desc = "Format buffer" })
 
 return {
   {
@@ -28,21 +34,13 @@ return {
       opts.sources = {
         require("null-ls").builtins.formatting.prettier.with {
           extra_args = {
-            "--arrow-parens",
-            "avoid",
-            "--end-of-line",
-            "lf",
+            "--arrow-parens", "lf",
             "--jsx-single-quote",
-            "--print-width",
-            "155",
-            "--quote-props",
-            "consistent",
+            "--print-width", "120",
+            "--quote-props", "consistent",
             "--semi",
             "--single-quote",
-            "--tab-width",
-            "4",
-            "--trailing-comma",
-            "es5",
+            "--trailing-comma", "es5",
             "--no-use-tabs",
           },
         },
