@@ -45,7 +45,7 @@ return {
         },
       },
       notifier = {
-        timeout = 5000, -- 5 seconds 
+        timeout = 5000, -- 5 seconds
         icons = {
           debug = icons["Debugger"],
           error = icons["DiagnosticError"],
@@ -60,7 +60,7 @@ return {
       ---@class snacks.zen.Config
       zen = {
         toggles = {
-          dim = false
+          dim = false,
         },
         show = {
           tabline = true,
@@ -107,5 +107,12 @@ return {
       vim.cmd.colorscheme "astromars"
       require("config.theme").setup()
     end,
+  },
+  {
+    "MeanderingProgrammer/render-markdown.nvim",
+    dependencies = { "neovim-treesitter/nvim-treesitter" },
+    ---@module 'render-markdown'
+    ---@type render.md.UserConfig
+    opts = {},
   },
 }

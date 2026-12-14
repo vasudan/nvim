@@ -54,11 +54,56 @@ return {
     config = function()
       local dap = require "dap"
 
-      vim.fn.sign_define("DapBreakpoint", { text = icons["DapBreakpoint"], texthl = "DiagnosticInfo", linehl = "", numhl = "" })
-      vim.fn.sign_define("DapBreakpointCondition", { text = icons["DapBreakpointCondition"], texthl = "DiagnosticInfo", linehl = "", numhl = "" })
-      vim.fn.sign_define("DapBreakpointRejected", { text = icons["DapBreakpointRejected"], texthl = "DiagnosticError", linehl = "", numhl = "" })
-      vim.fn.sign_define("DapLogPoint", { text = icons["DapLogPoint"], texthl = "DiagnosticInfo", linehl = "", numhl = "" })
-      vim.fn.sign_define("DapStopped", { text = icons["DapStopped"], texthl = "DiagnosticWarn", linehl = "", numhl = "" })
+      vim.fn.sign_define(
+        "DapBreakpoint",
+        { text = icons["DapBreakpoint"], texthl = "DiagnosticInfo", linehl = "", numhl = "" }
+      )
+      vim.fn.sign_define(
+        "DapBreakpointCondition",
+        { text = icons["DapBreakpointCondition"], texthl = "DiagnosticInfo", linehl = "", numhl = "" }
+      )
+      vim.fn.sign_define(
+        "DapBreakpointRejected",
+        { text = icons["DapBreakpointRejected"], texthl = "DiagnosticError", linehl = "", numhl = "" }
+      )
+      vim.fn.sign_define(
+        "DapLogPoint",
+        { text = icons["DapLogPoint"], texthl = "DiagnosticInfo", linehl = "", numhl = "" }
+      )
+      vim.fn.sign_define(
+        "DapStopped",
+        { text = icons["DapStopped"], texthl = "DiagnosticWarn", linehl = "", numhl = "" }
+      )
+
+      dap.adapters["pwa-node"] = {
+        type = "server",
+        port = "${port}",
+        executable = {
+          command = "js-debug-adapter",
+          args = {
+            "${port}",
+          },
+        },
+      }
+      local js_based_languages = { "typescript", "javascript", "typescriptreact" }
+      for _, language in ipairs(js_based_languages) do
+        dap.configurations[language] = {
+          {
+            type = "pwa-node",
+            request = "launch",
+            name = "Launch file",
+            program = "${file}",
+            cwd = "${workspaceFolder}",
+          },
+          {
+            type = "pwa-node",
+            request = "attach",
+            name = "Attach",
+            processId = require("dap.utils").pick_process,
+            cwd = "${workspaceFolder}",
+          },
+        }
+      end
 
       dap.listeners.on_config["rust-build"] = function(config)
         -- automatically run build when starting a rust project
@@ -103,8 +148,8 @@ return {
           winbar = {
             sections = { "watches", "scopes", "exceptions", "breakpoints", "threads", "repl" },
             controls = {
-              enabled = true
-            }
+              enabled = true,
+            },
           },
         },
       },
@@ -131,5 +176,5 @@ return {
         },
       },
     },
-  }
+  },
 }

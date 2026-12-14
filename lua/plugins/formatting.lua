@@ -14,10 +14,10 @@ vim.api.nvim_create_user_command("Format", format_buffer, { desc = "Format buffe
 vim.keymap.set("n", "<leader>lf", format_buffer, { desc = "Format buffer" })
 
 return {
-  {
-    "NMAC427/guess-indent.nvim",
-    opts = {},
-  },
+  -- {
+  --   "NMAC427/guess-indent.nvim",
+  --   opts = {},
+  -- },
   {
     "nvimtools/none-ls.nvim",
     dependencies = {
@@ -47,28 +47,28 @@ return {
       }
     end,
   },
-  {
-    "windwp/nvim-autopairs",
-    event = "InsertEnter",
-    keys = {
-      { "<leader>ua", function() require("astrocore.toggles").autopairs() end, desc = "Toggle autopairs" },
-    },
-    opts_extend = { "disable_filetype" },
-    opts = {
-      disable_filetype = { "TelescopePrompt", "spectre_panel", "snacks_picker_input" },
-      check_ts = true,
-      ts_config = { java = false },
-    },
-  },
-  {
-    "windwp/nvim-ts-autotag",
-    event = "InsertEnter",
-    opts = {
-      opts = {
-        enable_close = true,
-        enable_rename = true,
-        enable_close_on_slash = false,
-      },
-    },
-  },
+  -- {
+  --   "windwp/nvim-autopairs",
+  --   event = "InsertEnter",
+  --   keys = {
+  --     { "<leader>ua", function() require("astrocore.toggles").autopairs() end, desc = "Toggle autopairs" },
+  --   },
+  --   opts_extend = { "disable_filetype" },
+  --   opts = {
+  --     disable_filetype = { "TelescopePrompt", "spectre_panel", "snacks_picker_input" },
+  --     check_ts = true,
+  --     ts_config = { java = false },
+  --   },
+  -- },
+  -- {
+  --   "windwp/nvim-ts-autotag",
+  --   event = "InsertEnter",
+  --   opts = {
+  --     opts = {
+  --       enable_close = true,
+  --       enable_rename = true,
+  --       enable_close_on_slash = false,
+  --     },
+  --   },
+  -- },
 }
