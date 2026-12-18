@@ -113,6 +113,9 @@ return {
     dependencies = { "neovim-treesitter/nvim-treesitter" },
     ---@module 'render-markdown'
     ---@type render.md.UserConfig
-    opts = {},
+    opts = {
+        -- get file types by running :lua print(vim.bo.filetype)
+        file_types = { 'markdown', 'AgenticChat' }
+    },
   },
 }

@@ -20,7 +20,15 @@ return {
     ---@type AutoSession.Config
     opts = {
       suppressed_dirs = { "~/", "~/Downloads", "/" },
-      bypass_save_filetypes = { "alpha", "dashboard", "snacks_dashboard" },
+      bypass_save_filetypes = {
+        "alpha",
+        "dashboard",
+        "snacks_dashboard",
+        "agenticfiles",
+        "agenticchat",
+        "agenticinput",
+        "dap-view",
+      },
       auto_restore_last_session = true,
       cwd_change_handling = true,
       legacy_cmds = false,
